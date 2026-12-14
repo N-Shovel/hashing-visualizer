@@ -181,6 +181,42 @@ function renderSVG(view) {
   return out.join("");
 }
 
+// All n equally likely outcomes of the "one random bucket" counterexample, side by side.
+function renderOutcomesSVG(n, showTitles = true) {
+  const m = n;
+  const label = m === 1 ? "k1" : `k1..k${m}`;
+  const parts = [];
+  let x = 0, h = 0;
+  for (let c = 0; c < n; c++) {
+    const buckets = Array.from({ length: n }, (_, b) => (b === c ? [label] : []));
+    const svg = renderSVG({ buckets, sel: c, title: showTitles ? `Chosen B${c}, prob 1/${n}` : null });
+    const w = +svg.match(/width="(\d+)"/)[1];
+    const hh = +svg.match(/height="(\d+)"/)[1];
+    const inner = svg.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/<rect width="100%" height="100%" fill="white"\/>/, "");
+    parts.push(`<g transform="translate(${x},0)">${inner}</g>`);
+    x += w;
+    h = Math.max(h, hh);
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${x}" height="${h}" viewBox="0 0 ${x} ${h}" font-family="${L.font}"><rect width="100%" height="100%" fill="white"/>${parts.join("")}</svg>`;
+}
+
+function outcomesStep(n) {
+  return {
+    svgFn: (t) => renderOutcomesSVG(n, t),
+    title: `One random bucket, n = ${n}`,
+    lines: [
+      `Counterexample: n = ${n} buckets, n = ${n} keys (k1..k${n}).`,
+      `Pick one bucket uniformly at random (probability 1/${n}) and put all ${n} keys in it.`,
+      ``,
+      `Expected occupancy of a fixed bucket (B0):`,
+      `E[keys in B0] = ${n} · (1/${n}) + 0 · (1 − 1/${n}) = 1`,
+      ``,
+      `Chain length when searching a stored key (k1):`,
+      `k1 is always in the chosen bucket with all ${n} keys → chain length ${n} in every outcome, so E = ${n}.`,
+    ],
+  };
+}
+
 // ---------------------------------------------------------------- table operations (pure)
 
 function newTable(n) { return Array.from({ length: n }, () => []); }
@@ -265,7 +301,7 @@ function tableStats(table) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { hashSteps, renderSVG, opInsert, opLookup, opDelete, newTable, tableStats, formulaText };
+  module.exports = { hashSteps, renderSVG, renderOutcomesSVG, opInsert, opLookup, opDelete, newTable, tableStats, formulaText };
 }
 
 // ---------------------------------------------------------------- UI
@@ -348,6 +384,7 @@ if (typeof document !== "undefined") {
   }
 
   function viewSVG(step) {
+    if (step.svgFn) return step.svgFn($("showTitle").checked);
     return renderSVG({ ...step.view, title: $("showTitle").checked ? step.title : null });
   }
 
@@ -434,7 +471,14 @@ if (typeof document !== "undefined") {
     a3l: { type: "last", n: 10, keys: "101, 111" },
   };
 
+  function showOutcomes(n) {
+    if (!Number.isInteger(n) || n < 1 || n > 8) { alertBox("Use between 1 and 8 buckets for the outcome diagram."); return; }
+    push(outcomesStep(n));
+    draw();
+  }
+
   function loadPreset(id) {
+    if (id === "a2") { $("outN").value = 5; state.history = []; showOutcomes(5); return; }
     const p = PRESETS[id];
     if (!p) return;
     $("fnType").value = p.type;
@@ -478,6 +522,7 @@ if (typeof document !== "undefined") {
   $("lookupBtn").addEventListener("click", () => { const k = keyFrom("lookupKey"); if (k !== null) lookup(k); });
   $("deleteBtn").addEventListener("click", () => { const k = keyFrom("deleteKey"); if (k !== null) del(k); });
   $("calcBtn").addEventListener("click", calc);
+  $("outBtn").addEventListener("click", () => showOutcomes(+$("outN").value));
   $("preset").addEventListener("change", (e) => { loadPreset(e.target.value); e.target.value = ""; });
   $("showTitle").addEventListener("change", draw);
   $("clearHist").addEventListener("click", () => { state.history = []; draw(); });

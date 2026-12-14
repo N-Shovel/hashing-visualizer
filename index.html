@@ -22,6 +22,7 @@
         <option value="ca">Universal variant A: p = 11, a = 2, b = 3</option>
         <option value="cb">Universal variant B: p = 13, a = 3, b = 2</option>
         <option value="cc">Universal variant C: p = 17, a = 4, b = 1</option>
+        <option value="a2">Counterexample: all keys in one random bucket (n = 5)</option>
         <option value="a3f">Bad family: first digit, keys 101, 111</option>
         <option value="a3l">Bad family: last digit, keys 101, 111</option>
       </select>
@@ -70,6 +71,15 @@
         <div class="row">
           <input id="deleteKey" type="number" placeholder="key">
           <button id="deleteBtn" class="danger">Delete</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Occupancy vs chain length</h2>
+        <p class="hint">Counterexample: one bucket is picked at random and all n keys go into it. Draws every possible outcome.</p>
+        <div class="row">
+          <label class="check">n <input id="outN" type="number" value="5" min="1" max="8" style="width:70px"></label>
+          <button id="outBtn" class="secondary">Draw all outcomes</button>
         </div>
       </section>
 

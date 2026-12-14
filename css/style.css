@@ -1,0 +1,153 @@
+:root {
+  --navy: #1f3a5f;
+  --bucket: #dde6f0;
+  --node: #fdf1c7;
+  --new: #c8ecd2;
+  --hit: #f9c9c9;
+  --red: #b03030;
+  --bg: #f4f6f9;
+  --line: #d4dbe4;
+  --text: #1c2430;
+  --muted: #6a7686;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+header h1 { margin: 0; font-size: 20px; }
+header p { margin: 2px 0 0; opacity: 0.8; font-size: 13px; }
+header .preset { display: flex; flex-direction: column; font-size: 12px; gap: 4px; }
+header select { min-width: 300px; }
+
+main {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 16px;
+  padding: 16px;
+  align-items: start;
+}
+
+aside section, .work {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+aside section + section { margin-top: 12px; }
+
+h2 { font-size: 14px; margin: 0 0 10px; color: var(--navy); }
+h2.mt { margin-top: 22px; }
+.muted { color: var(--muted); font-weight: normal; }
+
+.row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+.row input[type=text], .row input[type=number] { flex: 1; min-width: 0; }
+.params { flex-wrap: wrap; margin-top: 8px; }
+.params label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); width: 66px; }
+.params label:last-child { width: 80px; }
+.params input { width: 100%; }
+
+input, select {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+}
+select { width: 100%; }
+header select { color: var(--text); }
+
+button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { filter: brightness(1.15); }
+button.secondary { background: white; color: var(--navy); }
+button.danger { background: white; color: var(--red); border-color: var(--red); }
+button.small { padding: 3px 8px; font-size: 12px; }
+
+.check { display: flex; align-items: center; gap: 6px; font-size: 13px; margin: 4px 0; }
+.check.inline { display: inline-flex; margin-right: 8px; }
+
+.formula { font-family: Consolas, monospace; background: var(--bg); padding: 6px 8px; border-radius: 6px; margin: 8px 0; }
+.warn { color: var(--red); font-size: 12px; margin: 4px 0; min-height: 0; }
+.warn:empty { display: none; }
+.hint { color: var(--muted); font-size: 12px; margin: 0; }
+
+.calc {
+  font-family: Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 8px 10px;
+  white-space: pre-wrap;
+  margin: 8px 0 0;
+}
+.calc:empty { display: none; }
+
+.stats table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.stats td { padding: 3px 0; border-bottom: 1px solid var(--bg); }
+.stats td:last-child { text-align: right; font-weight: 600; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.toolbar h2 { margin: 0; }
+
+.canvas {
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  margin-top: 10px;
+  padding: 10px;
+  overflow-x: auto;
+  min-height: 120px;
+}
+.canvas svg { display: block; }
+
+.history {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card .svgwrap { overflow-x: auto; }
+.card .svgwrap svg { max-width: 100%; height: auto; }
+.card .num { font-size: 11px; color: var(--muted); }
+.card .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.card .calc { max-height: 160px; overflow: auto; }
+.empty { color: var(--muted); }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: 1fr; }
+}

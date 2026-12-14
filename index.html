@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hash Table Diagram Builder</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Hash Table Diagram Builder</h1>
+      <p>Separate chaining &middot; insert, look up and delete step by step &middot; export each diagram as PNG or SVG</p>
+    </div>
+    <label class="preset">
+      Load example
+      <select id="preset">
+        <option value="">Choose...</option>
+        <option value="a1">Last digit, all keys end in 2 (x mod 10)</option>
+        <option value="b1">Worked example: (13x + 2) mod 5</option>
+        <option value="b2">Universal demo: p = 11, a = 3, b = 2, key 4</option>
+        <option value="ca">Universal variant A: p = 11, a = 2, b = 3</option>
+        <option value="cb">Universal variant B: p = 13, a = 3, b = 2</option>
+        <option value="cc">Universal variant C: p = 17, a = 4, b = 1</option>
+        <option value="a3f">Bad family: first digit, keys 101, 111</option>
+        <option value="a3l">Bad family: last digit, keys 101, 111</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <aside>
+      <section>
+        <h2>1. Hash function</h2>
+        <select id="fnType">
+          <option value="mod">h(x) = x mod n</option>
+          <option value="linear">h(x) = (a&middot;x + b) mod n</option>
+          <option value="universal">h(x) = ((a&middot;x + b) mod p) mod n</option>
+          <option value="first">h(x) = first (most significant) digit</option>
+          <option value="last">h(x) = last (least significant) digit</option>
+        </select>
+        <div class="row params">
+          <label id="lblA">a <input id="pa" type="number" value="13"></label>
+          <label id="lblB">b <input id="pb" type="number" value="2"></label>
+          <label id="lblP">p <input id="pp" type="number" value="11"></label>
+          <label>buckets n <input id="pn" type="number" value="5" min="1" max="40"></label>
+        </div>
+        <p id="fnFormula" class="formula"></p>
+        <p id="fnWarn" class="warn"></p>
+        <label class="check"><input type="radio" name="mode" value="tail" checked> Append new keys to the end of the chain</label>
+        <label class="check"><input type="radio" name="mode" value="head"> Insert new keys at the head</label>
+        <button id="applyFn" class="secondary">Apply and clear table</button>
+      </section>
+
+      <section>
+        <h2>2. Insert</h2>
+        <div class="row">
+          <input id="keysInput" type="text" placeholder="e.g. 1, 2, 4, 7, 8">
+          <button id="insertAll">Insert</button>
+        </div>
+        <p class="hint">Keys are inserted one at a time in the order typed. Each insertion is saved as its own diagram below.</p>
+      </section>
+
+      <section>
+        <h2>3. Look up / delete</h2>
+        <div class="row">
+          <input id="lookupKey" type="number" placeholder="key">
+          <button id="lookupBtn">Look up</button>
+        </div>
+        <div class="row">
+          <input id="deleteKey" type="number" placeholder="key">
+          <button id="deleteBtn" class="danger">Delete</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Quick calculator</h2>
+        <div class="row">
+          <input id="calcKey" type="number" placeholder="key">
+          <button id="calcBtn" class="secondary">Show working</button>
+        </div>
+        <label class="check"><input id="skipPrime" type="checkbox"> Also show the result with the mod p step skipped</label>
+        <pre id="calcOut" class="calc"></pre>
+      </section>
+
+      <section class="stats">
+        <h2>Table stats</h2>
+        <div id="stats"></div>
+      </section>
+    </aside>
+
+    <section class="work">
+      <div class="toolbar">
+        <h2>Current diagram</h2>
+        <div>
+          <label class="check inline"><input id="showTitle" type="checkbox" checked> Title on diagram</label>
+          <button id="dlPng" class="secondary">PNG</button>
+          <button id="dlSvg" class="secondary">SVG</button>
+          <button id="clearHist" class="secondary">Clear steps</button>
+          <button id="resetBtn" class="danger">Reset table</button>
+        </div>
+      </div>
+      <div id="current" class="canvas"></div>
+      <pre id="currentCalc" class="calc"></pre>
+
+      <h2 class="mt">Steps <span class="muted">(one diagram per operation)</span></h2>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
